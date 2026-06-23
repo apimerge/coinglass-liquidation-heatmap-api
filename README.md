@@ -113,6 +113,30 @@ curl -X POST "http://127.0.0.1:8000/heatmap" \
   -d '{"symbol":"SOL","model":"model1","interval":"48h"}'
 ```
 
+## Error response
+
+If the Apify Actor finishes with a non-success status, the API returns run details and any dataset error items that were available.
+
+```json
+{
+  "detail": {
+    "message": "Actor run did not succeed.",
+    "actor": "api_merge/coinglass-liquidation-heatmap",
+    "runId": "abc123",
+    "status": "FAILED",
+    "statusMessage": "CoinGlass did not return usable data right now.",
+    "exitCode": 91,
+    "datasetId": "def456",
+    "input": {
+      "symbol": "BTC",
+      "model": "model1",
+      "interval": "24h"
+    },
+    "datasetItems": []
+  }
+}
+```
+
 ## Input
 
 | Field | Required | Example | Description |
@@ -177,5 +201,3 @@ https://apify.com/api_merge/coinglass-liquidation-heatmap/api/python
     ├── python.md
     └── run_heatmap.py
 ```
-
-
